@@ -1,0 +1,4 @@
+utils/supabase/server.ts(13,30): error TS2339: Property 'get' does not exist on type 'Promise<ReadonlyRequestCookies>'.
+utils/supabase/server.ts(17,25): error TS2339: Property 'set' does not exist on type 'Promise<ReadonlyRequestCookies>'.
+utils/supabase/server.ts(26,25): error TS2339: Property 'set' does not exist on type 'Promise<ReadonlyRequestCookies>'.
+
