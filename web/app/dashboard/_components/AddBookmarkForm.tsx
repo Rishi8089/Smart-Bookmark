@@ -23,8 +23,6 @@ export default function AddBookmarkForm({ onAdd }: { onAdd: (bookmark: Bookmark)
 
     setLoading(true)
     const supabase = createClient()
-
-    // Get current user
     const { data: { user } } = await supabase.auth.getUser()
 
     if (user) {
@@ -40,37 +38,46 @@ export default function AddBookmarkForm({ onAdd }: { onAdd: (bookmark: Bookmark)
       } else if (data) {
         setUrl('')
         setTitle('')
-        onAdd(data) // ✅ instantly update the list without any refresh
+        onAdd(data)
       }
     }
     setLoading(false)
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-4 mb-8 bg-card p-4 rounded-xl border shadow-sm">
-      <input
-        type="text"
-        placeholder="Bookmark Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        className="flex-1 bg-background border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-        required
-      />
-      <input
-        type="url"
-        placeholder="https://example.com"
-        value={url}
-        onChange={(e) => setUrl(e.target.value)}
-        className="flex-[2] bg-background border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-        required
-      />
+    /* Mobile: flex-col (stacked) and gap-3
+       Desktop (md): flex-row (horizontal) and gap-4
+    */
+    <form 
+      onSubmit={handleSubmit} 
+      className="flex flex-col md:flex-row gap-3 md:gap-4 mb-8 bg-card p-4 md:p-6 rounded-xl border shadow-sm"
+    >
+      <div className="flex flex-col md:flex-row gap-3 flex-1">
+        <input
+          type="text"
+          placeholder="Bookmark Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="w-full md:flex-1 bg-background border px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+          required
+        />
+        <input
+          type="url"
+          placeholder="https://example.com"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          className="w-full md:flex-[2] bg-background border px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+          required
+        />
+      </div>
+      
       <button
         type="submit"
         disabled={loading}
-        className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50"
+        className="w-full md:w-auto bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50"
       >
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
-        Add
+        <span>Add</span>
       </button>
     </form>
   )
